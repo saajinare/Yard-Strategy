@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yard Strategy Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <h1>Yard Strategy Manager</h1>
+            </div>
+            <div class="header-actions">
+                <button id="reset-btn" class="btn btn-secondary">Reset to Default</button>
+                <div class="last-updated">Last Updated: <span id="last-updated-time">Just now</span></div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <aside class="stats-panel">
+                <div class="stat-card">
+                    <h3>Total TEU Capacity</h3>
+                    <div class="value" id="total-teu">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Utilization</h3>
+                    <div class="value" id="utilization">0%</div>
+                </div>
+
+                <div class="legend">
+                    <h3>Allocation Types</h3>
+                    <div class="legend-grid">
+                        <div class="legend-item"><span class="color-dot" style="background: var(--color-import)"></span>
+                            Import</div>
+                        <div class="legend-item"><span class="color-dot"
+                                style="background: var(--color-empty-msc)"></span> Empty MSC</div>
+                        <div class="legend-item"><span class="color-dot"
+                                style="background: var(--color-empty-cma)"></span> Empty CMA</div>
+                        <div class="legend-item"><span class="color-dot"
+                                style="background: var(--color-empty-pil)"></span> Empty PIL</div>
+                        <div class="legend-item"><span class="color-dot"
+                                style="background: var(--color-reserve)"></span> Reserve</div>
+                        <div class="legend-item"><span class="color-dot"
+                                style="background: var(--color-special)"></span> Special/Reefer</div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="yard-map-container">
+                <div class="series-column" id="series-08">
+                    <h2 class="column-title">Block 08</h2>
+                    <div class="blocks-grid" id="grid-08">
+                        <!-- Blocks will be injected here -->
+                    </div>
+                </div>
+
+                <div class="series-column" id="series-07">
+                    <h2 class="column-title">Block 07</h2>
+                    <div class="blocks-grid" id="grid-07">
+                        <!-- Blocks will be injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Edit Block 08A</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-form">
+                    <div class="form-group">
+                        <label for="status-select">Allocation Strategy</label>
+                        <select id="status-select" name="status">
+                            <option value="IMPORT">Import</option>
+                            <option value="EMPTY_MSC">Empty MSC</option>
+                            <option value="EMPTY_CMA">Empty CMA/APL</option>
+                            <option value="EMPTY_PIL">Empty PIL</option>
+                            <option value="RESERVE">Reserve</option>
+                            <option value="REEFER">Reefer/Plugs</option>
+                            <option value="SPECIAL">Special/OOG</option>
+                            <option value="CUSTOM">Custom...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custom-label">Label Text</label>
+                        <input type="text" id="custom-label" name="label" placeholder="e.g. IMPORT">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="color-picker">Color Code</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="color-picker" name="color">
+                            <input type="text" id="color-text" name="colorText">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Block Details (Read Only)</label>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="label">Rows</span>
+                                <span class="val" id="detail-rows">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Bays</span>
+                                <span class="val" id="detail-bays">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">TEU</span>
+                                <span class="val" id="detail-teu">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary close-btn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="save-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
